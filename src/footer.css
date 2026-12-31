@@ -161,7 +161,7 @@ footer :focus-visible { outline-color: var(--cream) }
   .footer-email { width: min(100%, 340px); font-size: 15px; padding: 5px 5px 5px 16px; gap: 2px }
   .footer-email a { padding: 0; width: 42px; height: 42px; flex: none }
   .footer-email a span { display: none }
-  .footer-signature p { font-size: 14.9cqw }
+  .footer-signature p { font-size: 14.25cqw }
 }
 @media (max-width: 360px) {
   .footer-email { font-size: 13px; padding-left: 12px }

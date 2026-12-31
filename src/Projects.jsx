@@ -1,34 +1,43 @@
-import { useLayoutEffect, useRef } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { ArrowRight, ArrowUpRight, AudioLines, Maximize2, Trophy, X } from 'lucide-react'
 import { profile, projects } from './content'
 import { Mark } from './About'
 
-function Preview({ project, index }) {
-  const url = project.images?.[index]
-  return (
-    <span className="preview" role="img" aria-label={project.alt[index]} style={
-      url ? { backgroundImage: `url("${url}")`, backgroundSize: 'cover', backgroundPosition: 'center' }
-          : { backgroundPosition: `${index * 50}% ${project.row * 100 / 3}%` }
-    } />
-  )
+function ProjectBadge({ project }) {
+  if (project.award) return <span className="project-badge project-award"><Trophy aria-hidden="true" />{project.award}</span>
+  if (project.feature) return <span className="project-badge"><AudioLines aria-hidden="true" />{project.feature}</span>
+  return null
 }
 
 function Folder({ project, reveal }) {
+  const devices = project.mobile ? ['phone', 'phone', 'phone'] : ['tablet', 'laptop', 'phone']
+  const images = (project.folderOrder ?? [0, 1, 2]).map(index => project.screens[index].src)
+  if (project.phone) images[2] = project.phone
+  const badge = project.award ?? project.feature
+
   return (
-    <a className={reveal ? 'project-card reveal' : 'project-card'} href={`#/projects/${project.id}`} aria-label={`View ${project.title} case study`}>
-      <div className="folder" aria-hidden="true">
+    <a className={reveal ? 'project-card reveal' : 'project-card'} href={`#/projects/${project.id}`}
+      aria-label={`View ${project.title} case study${badge ? ', ' + badge : ''}`}>
+      <div className="folder" data-project={project.id} style={{ '--accent': project.accent }} aria-hidden="true">
         <div className="folder-back" />
-        {[0, 1, 2].map(i => (
-          <div className={`print print-${i}`} key={i}><Preview project={project} index={i} /></div>
+        {images.map((src, i) => (
+          <div className={`print print-${i}`} key={i}>
+            <div className="device-scene">
+              <div className={`device ${devices[i]}`}>
+                <div className="device-screen"><img src={src} alt="" loading="lazy" /></div>
+              </div>
+            </div>
+          </div>
         ))}
         <div className="folder-front">
           <div className="glass">
             <div className="reflection">
-              {[0, 1, 2].map(index => <Preview key={index} project={project} index={index} />)}
+              {images.map((src, i) => <img className="preview" key={i} src={src} alt="" loading="lazy" />)}
             </div>
             <strong>{project.title}</strong>
             <span>{project.subtitle}</span>
-            <time>{project.year}</time>
+            <ProjectBadge project={project} />
+            {project.year && <time>{project.year}</time>}
             <span className="round-arrow"><ArrowRight /></span>
           </div>
         </div>
@@ -169,9 +178,14 @@ function useProjectScroll(sectionRef, enabled) {
   }, [sectionRef, enabled])
 }
 
+const filters = ['All', 'Web Development', 'UI/UX', 'Mobile App']
+
 export function Projects({ full }) {
   const section = useRef(null)
-  const items = full ? projects : projects.slice(0, 4)
+  const [category, setCategory] = useState('All')
+  const items = full
+    ? projects.filter(project => category === 'All' || project.category === category)
+    : projects.slice(0, 4)
   const showcase = !full && items.length > 2
   useProjectScroll(section, showcase)
 
@@ -179,14 +193,25 @@ export function Projects({ full }) {
     <section id="projects" ref={section} className={showcase ? 'section wrap project-showcase' : 'section wrap'} aria-labelledby="projects-title">
       <div className="project-stage">
         <div className="project-heading reveal">
-          <div>
-            {/* <p className="eyebrow mono">{full ? 'Portfolio' : 'Selected work'}</p> */}
-            {full ? <h1 id="projects-title">All projects</h1> : <h2 id="projects-title">Selected projects</h2>}
-          </div>
-          {!full && <div className="project-intro">
-            {profile.projectsIntro && <p>{profile.projectsIntro}</p>}
-            <a className="text-link" href="#/projects">View all projects <ArrowRight size={18} /></a>
-          </div>}
+          {full ? <h1 id="projects-title">All projects</h1> : <h2 id="projects-title">Selected projects</h2>}
+          {full ? (
+            <div className="project-filters" role="group" aria-label="Filter projects by category">
+              {filters.map(filter => (
+                <button type="button" key={filter} aria-pressed={category === filter}
+                  onClick={() => setCategory(filter)}>
+                  {filter}
+                </button>
+              ))}
+              <span className="sr-only" role="status">
+                {items.length} {items.length === 1 ? 'project' : 'projects'} shown
+              </span>
+            </div>
+          ) : (
+            <div className="project-intro">
+              {profile.projectsIntro && <p>{profile.projectsIntro}</p>}
+              <a className="text-link" href="#/projects">View all projects <ArrowRight size={18} /></a>
+            </div>
+          )}
         </div>
         <div className={showcase ? 'project-window reveal' : 'project-window'}>
           <div className="project-grid">
@@ -198,21 +223,80 @@ export function Projects({ full }) {
   )
 }
 
+function ScreenshotGallery({ project }) {
+  const dialog = useRef(null)
+  const [selected, setSelected] = useState(null)
+  return (
+    <figure className="case-visuals">
+      <div className={project.portrait ? 'case-gallery mobile-screens' : 'case-gallery'}>
+        {project.screens.map(screen => (
+          <button type="button" key={screen.src} aria-label={`Enlarge ${screen.alt}`}
+            onClick={() => {
+              setSelected(screen)
+              dialog.current.showModal()
+            }}>
+            <img src={screen.src} alt={screen.alt} />
+            <Maximize2 aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+      <figcaption>{project.caption ?? 'Application screenshots with sample data'}</figcaption>
+      <dialog ref={dialog} className="case-zoom" aria-label={selected?.alt}
+        onClick={event => {
+          if (event.target === event.currentTarget) dialog.current.close()
+        }}>
+        <button type="button" aria-label="Close screenshot" onClick={() => dialog.current.close()}><X /></button>
+        {selected && <img src={selected.src} alt={selected.alt} />}
+      </dialog>
+    </figure>
+  )
+}
+
+function ProjectLink({ project }) {
+  const website = project.websiteUrl?.trim()
+  const href = website || (project.repo ? `${profile.github}/${project.repo}` : project.designUrl?.trim())
+  const label = website ? 'View website' : project.repo ? 'View on GitHub' : 'View design'
+  const content = (
+    <>
+      <span>{label}</span>
+      <span><ArrowUpRight aria-hidden="true" /></span>
+    </>
+  )
+  if (!href) {
+    return <button type="button" className="pill" disabled title="Design link coming soon">{content}</button>
+  }
+  return <a className="pill" href={href} target="_blank" rel="noreferrer">{content}</a>
+}
+
 export function CaseStudy({ project }) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   return (
     <article className="case wrap">
-      <p className="eyebrow mono"><Mark />Case study · {project.year}</p>
-      <h1>{project.title}</h1>
-      <p className="case-summary">{project.subtitle}</p>
-      <div className="case-gallery">
-        {[0, 1, 2].map(index => <Preview key={index} project={project} index={index} />)}
+      <p className="eyebrow mono"><Mark />Case study · {project.year ?? project.type}</p>
+      <div className="case-heading">
+        <div className="case-title">
+          <h1>{project.title}</h1>
+          <ProjectBadge project={project} />
+        </div>
+        <ProjectLink project={project} />
       </div>
+      <p className="case-summary">{project.summary}</p>
+      <ScreenshotGallery project={project} />
       <div className="case-body">
-        <div><h2>My role</h2><p>{project.role}</p></div>
-        <div>
-          <h2>The problem</h2><p>{project.challenge}</p>
-          <h2>The design</h2><p>{project.solution}</p>
+        <div className="case-meta">
+          <h2>{project.subtitle}</h2>
+          <p>{project.type}</p>
+          <ul aria-label={project.repo ? 'Technologies' : 'Design disciplines'}>
+            {project.stack.map(tool => <li key={tool}>{tool}</li>)}
+          </ul>
+        </div>
+        <div className="case-details">
+          {project.sections.map(([heading, text]) => (
+            <section key={heading}>
+              <h2>{heading}</h2>
+              <p>{text}</p>
+            </section>
+          ))}
         </div>
       </div>
       <div className="case-next">

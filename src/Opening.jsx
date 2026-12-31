@@ -3,6 +3,11 @@ import './opening.css'
 
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 const duration = 1800
+const wibHour = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Jakarta',
+  hour: '2-digit',
+  hourCycle: 'h23',
+})
 
 function greetingAt(hour) {
   if (hour < 5 || hour >= 22) return 'Good night'
@@ -15,7 +20,7 @@ export function Opening() {
   const [progress, setProgress] = useState(() =>
     window.location.hash || window.matchMedia(reducedMotion).matches ? null : 0
   )
-  const [greeting] = useState(() => greetingAt(new Date().getHours()))
+  const [greeting] = useState(() => greetingAt(Number(wibHour.format(new Date()))))
   const active = progress !== null
 
   useEffect(() => {

@@ -23,6 +23,13 @@ export const experience = [
     location: 'Surabaya, Indonesia · Hybrid',
     description: 'I lead design for health and finance products. I run usability tests, prototype booking and payment flows, and maintain the component library with our engineers.',
   },
+  {
+    date: 'Jul – Aug 2026',
+    title: 'Web Development',
+    company: 'UMKM Binaan Aisyiyah Sidoarjo',
+    location: 'Sidoarjo, Indonesia',
+    description: 'I lead design for health and finance products. I run usability tests, prototype booking and payment flows, and maintain the component library with our engineers.',
+  },
   // {
   //   date: 'Mar 2023 – Dec 2024',
   //   title: 'UI/UX Designer',
@@ -76,38 +83,7 @@ export const processSteps = [
   },
 ]
 
-// Each example uses one row of the project contact sheet. To supply individual
-// photos instead, add images: ['/images/one.jpg', '/images/two.jpg', '/images/three.jpg'].
-export const projects = [
-  {
-    id: 'nura', title: 'Nura Health', subtitle: 'Healthcare booking platform', year: '2026', row: 0,
-    role: 'Product design, UX research',
-    challenge: 'Patients often had to pick a doctor before they could see a single available appointment. For someone who needed care today, that meant opening profile after profile.',
-    solution: 'I put the next available appointment on each search result. Patients can filter by specialty and location, compare times, and confirm a visit without losing their place in the list.',
-    alt: ['Clinic homepage', 'Desktop appointment search', 'Mobile doctor booking'],
-  },
-  {
-    id: 'orbit', title: 'Orbit', subtitle: 'Invoicing SaaS & mobile app', year: '2025', row: 1,
-    role: 'Product design, design systems',
-    challenge: 'Independent workers were switching between a spreadsheet and a banking app to see who still owed them money.',
-    solution: 'I brought payments, outstanding invoices, and upcoming expenses into a single dashboard. The mobile view keeps the most common follow-up, sending a reminder, one tap away.',
-    alt: ['Cash flow dashboard', 'Desktop invoice overview', 'Mobile account summary'],
-  },
-  {
-    id: 'roam', title: 'Roam', subtitle: 'Travel planner for the outdoors', year: '2024', row: 2,
-    role: 'UX research, interface design',
-    challenge: 'Trip ideas were scattered across saved posts, maps, and messages. Friends could agree on a destination but struggled to turn their lists into a route.',
-    solution: 'I designed a shared shortlist that groups places by location. The same saved items become a day-by-day itinerary, so the group can try a different route without starting over.',
-    alt: ['Travel homepage', 'Destination discovery on mobile', 'Italian Alps itinerary'],
-  },
-  {
-    id: 'stride', title: 'Stride', subtitle: 'Running tracker & training plans', year: '2023', row: 3,
-    role: 'Interaction design, prototyping',
-    challenge: 'Runners wanted to check progress mid-run without reading a crowded screen or stopping to navigate menus.',
-    solution: 'I built a high-contrast running view around distance and pace. After a run, the screen switches to a route map and a short summary that makes it easy to compare sessions.',
-    alt: ['Running progress on mobile', 'Training website', 'Route map'],
-  },
-]
+export { projects } from './projectData.js'
 
 export const achievements = [
   {

@@ -1,6 +1,6 @@
 # Portofolio React
 
-Situs satu halaman dengan daftar lengkap, studi kasus, dan résumé yang dapat dicetak. Konten contoh menggunakan bahasa Inggris. Semua identitas, riwayat, proyek, capaian, dan kredensial di sini bersifat fiktif.
+Portofolio berbahasa Inggris dengan daftar lengkap, studi kasus proyek GitHub, dan résumé yang dapat dicetak.
 
 ## Menjalankan proyek
 
@@ -19,14 +19,18 @@ Buka alamat lokal yang ditampilkan Vite. Di PowerShell, gunakan `npm.cmd` jika e
 2. Ganti [foto profil](public/images/portrait.jpg) dengan foto vertikal rasio 4:5, atau ubah `profile.photo` agar menunjuk ke gambar lain dalam `public`.
 3. Biarkan `profile.resumeUrl` kosong agar tombol **View resume** menampilkan résumé berbasis data situs. Untuk menggunakan PDF Anda sendiri, letakkan berkas di `public/resume.pdf` dan isi `resumeUrl` dengan `'/resume.pdf'`.
 4. Urutkan `experience`, `achievements`, `certifications`, dan `education` dari yang terbaru. Entri pertama untuk penghargaan dan sertifikat menjadi sorotan. Tambahkan properti `url` pada entri untuk menampilkan tautan ke bukti asli.
-5. Setiap proyek memerlukan `id` unik untuk tautan studi kasus. Empat entri pertama di `projects` tampil di beranda. **View all projects** menampilkan seluruh daftar. Untuk menggunakan tiga gambar terpisah, tambahkan properti berikut ke objek proyek dan sesuaikan deskripsi gambar. Gambar persegi tampil paling baik.
+5. Edit daftar proyek di [src/projectData.js](src/projectData.js). Empat entri pertama tampil di beranda dan **View all projects** menampilkan seluruh daftar. Isi `id` dengan pengenal unik. Tambahkan `repo` bila proyek memiliki repositori di akun `profile.github` dan `award` untuk menampilkan penghargaan. Gunakan `summary`, `stack`, dan `sections` untuk mengatur isi studi kasus.
+6. Simpan gambar tiap proyek di [public/images/projects](public/images/projects). Galeri detail menggunakan urutan `screens`. Di kartu folder, `folderOrder` mengatur tiga gambar dari kiri ke kanan dengan indeks mulai dari nol. Jika ada dua gambar, satu gambar bisa dipakai dua kali seperti pada Aksara. Isi `accent` dengan warna latar mockup dan `phone` dengan jalur screenshot ponsel untuk proyek web. Gunakan `mobile: true` untuk tiga mockup ponsel dan `portrait: true` bila gambar di galeri detail berorientasi vertikal.
 
 ```js
-images: ['/images/kiri.jpg', '/images/tengah.jpg', '/images/kanan.jpg'],
-alt: ['Halaman utama', 'Dasbor desktop', 'Aplikasi seluler'],
+accent: '#4453d1',
+phone: '/images/projects/adhi-store/mobile.png',
+screens: [
+  { src: '/images/projects/adhi-store/inventory.png', alt: 'Product list' },
+  { src: '/images/projects/adhi-store/dashboard.png', alt: 'Sales dashboard' },
+  { src: '/images/projects/adhi-store/sales.png', alt: 'Sales records' },
+],
 ```
-
-Tanpa `images`, kartu menggunakan baris `row` (0 sampai 3) dari [gambar proyek contoh](public/images/projects.jpg). [Catatan aset](ASSETS.md) memuat prompt untuk kedua gambar contoh.
 
 ## Build produksi
 
@@ -35,4 +39,4 @@ npm run build
 npm run preview
 ```
 
-Folder `dist` berisi situs statis yang bisa disajikan di root domain. Tautan halaman menggunakan hash seperti `#/projects/nura`, sehingga membuka tautan studi kasus langsung tidak memerlukan aturan pengalihan server.
+Folder `dist` berisi situs statis yang bisa disajikan di root domain. Tautan halaman menggunakan hash seperti `#/projects/adhi-store`, sehingga membuka tautan studi kasus langsung tidak memerlukan aturan pengalihan server.

@@ -95,14 +95,15 @@ svg, img { display: block }
 .pill > span:first-child { padding: 0 calc(var(--size) * .51); white-space: nowrap }
 .pill > span:last-child { width: var(--size); flex-shrink: 0 }
 .pill svg { width: 40%; height: 40%; stroke-width: 1.8; transition: transform .4s var(--ease) }
-.pill:hover svg { transform: rotate(45deg) }
-.pill:hover > span { background: var(--button-hover); box-shadow: 0 5px 24px #336a802b }
+.pill:disabled { cursor: not-allowed; opacity: .65 }
+.pill:not(:disabled):hover svg { transform: rotate(45deg) }
+.pill:not(:disabled):hover > span { background: var(--button-hover); box-shadow: 0 5px 24px #336a802b }
 .dock-cta .pill {
   --button-bg: var(--cream);
   --button-hover: white;
   color: var(--navy);
 }
-.pill:active { transform: scale(.97) }
+.pill:not(:disabled):active { transform: scale(.97) }
 
 /* The connected silhouettes are separate from the focusable navigation links. */
 .header {
@@ -463,6 +464,35 @@ h1, h2 {
 #projects { --card-ratio: 1.25 }
 .project-intro { max-width: min(40%, 470px); font-size: clamp(18px, 1.45vw, 22px); letter-spacing: -.02em; color: var(--muted); line-height: 1.5 }
 .project-intro p + .text-link { margin-top: 16px }
+.subpage .project-heading { flex-wrap: wrap; align-items: center }
+.project-filters {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px;
+  border-radius: 99px;
+  background: #e8edee;
+}
+.project-filters button {
+  padding: 0 clamp(12px, 1.25vw, 20px);
+  min-height: 42px;
+  border-radius: 99px;
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 520;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  transition: background-color .25s, color .25s;
+}
+.project-filters button:hover { background: #ffffffb8 }
+.project-filters button[aria-pressed="true"] { background: var(--navy); color: var(--cream) }
+@media (max-width: 740px) {
+  .subpage .project-heading { align-items: flex-start }
+  .project-filters { max-width: 100%; gap: 1px; padding: 3px }
+  .project-filters button { padding: 0 clamp(6px, 2vw, 14px); font-size: clamp(12px, 3.3vw, 15px) }
+}
+@media (max-width: 365px) {
+  .project-filters { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 24px }
+}
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px) }
 .project-card {
   position: relative;
@@ -496,14 +526,109 @@ h1, h2 {
 }
 .preview {
   display: block;
-  background-image: url('/images/projects.jpg');
-  background-size: 300% 400%;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
   border-radius: 1.8cqw;
   aspect-ratio: 1;
 }
-.print-0 { transform: translate(-61%, 28%) rotate(-12deg) }
-.print-2 { transform: translate(61%, 28%) rotate(12deg) }
-.print-1 { z-index: 1; transform: translateY(-6%) }
+.print-0 { transform: translate(-64%, 5%) rotate(-12deg) }
+.print-2 { transform: translate(64%, 5%) rotate(12deg) }
+.print-1 { z-index: 1; transform: translateY(-27%) }
+.device-scene {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1.8cqw;
+  background: linear-gradient(145deg, #ffffff52, transparent 62%, #050f324f), var(--accent);
+}
+.print-1 .device-scene {
+  background:
+    linear-gradient(168deg, transparent 58%, #ffffff2b 58.5%, #0003 73%),
+    radial-gradient(ellipse at 10% -15%, #9297a3, #333641 47%, #070910 86%);
+}
+.print-0 .device-scene {
+  background: linear-gradient(140deg, #ffffffac, #ffffff24 80%), var(--accent);
+}
+.device {
+  position: absolute;
+  padding: 2%;
+  background: #101115;
+  box-shadow: inset 0 0 0 .23cqw #25272c, 0 0 0 .22cqw #b1b5bd, .9cqw 1.4cqw 2.4cqw #04071369;
+}
+.device-screen { width: 100%; height: 100%; overflow: hidden; background: #fff }
+.device-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top }
+.tablet {
+  top: 10%;
+  left: 8%;
+  width: 116%;
+  aspect-ratio: 1.43;
+  padding: 3.4%;
+  border-radius: 2cqw;
+  transform: perspective(48cqw) rotateY(10deg) rotate(-4deg);
+}
+.tablet .device-screen { border-radius: 1cqw }
+.phone {
+  width: 46%;
+  aspect-ratio: .49;
+  top: 7%;
+  left: 34%;
+  border-radius: 2.2cqw;
+  transform: perspective(45cqw) rotateY(-12deg) rotate(-5deg);
+}
+.phone .device-screen { border-radius: 1.64cqw }
+.phone::before {
+  content: '';
+  position: absolute;
+  top: 3%;
+  left: 38%;
+  width: 24%;
+  height: 3%;
+  background: #101115;
+  border-radius: 1cqw;
+}
+.print-0 .phone { left: 19%; transform: rotate(5deg) }
+.print-1 .phone { width: 56%; top: 5%; left: 22%; transform: none }
+.laptop {
+  top: 9%;
+  left: 12%;
+  width: 76%;
+  aspect-ratio: 1.45;
+  border-radius: 1.1cqw 1.1cqw .3cqw .3cqw;
+  transform: perspective(44cqw) rotateY(-9deg);
+}
+.laptop .device-screen { border-radius: .54cqw .54cqw .16cqw .16cqw }
+.laptop::before, .laptop::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -12%;
+  width: 124%;
+  height: 14%;
+}
+.laptop::before {
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(90deg, #111 0 4%, #676971 4% 4.4%) center 20% / 70% 50% no-repeat,
+    linear-gradient(90deg, #808189, #cccdd3 40%, #7f838a);
+}
+.laptop::after {
+  top: 113%;
+  height: 5%;
+  border-radius: 0 0 6% 6% / 0 0 100% 100%;
+  background: linear-gradient(90deg, #97999e, #fff 14%, #bdbec3 41%, #777a81 42% 58%, #caccd1 59%, #818387 98%);
+  box-shadow: 0 .45cqw .48cqw #0008;
+}
+/* Frame the laptop and phone regions of Lumina's original design boards. */
+[data-project="lumina"] .laptop img { width: 141.3%; height: auto; transform: translate(-13.35%, -12.75%) }
+[data-project="lumina"] .phone img { width: 559.4%; height: auto; transform: translate(-52.6%, -17.35%) }
+/* Show the lesson map, conversation and daily goal from the two Aksara boards. */
+[data-project="aksara"] .phone img { width: 559.4%; height: auto; transform-origin: top left }
+[data-project="aksara"] .print-0 img { transform: translate(-45.12%, -19.7%) }
+[data-project="aksara"] .print-1 img { width: 493%; transform: rotate(-10deg) translate(-36.6%, -5%) }
+[data-project="aksara"] .print-2 img { transform: translate(-67.37%, -16.1%) }
 .folder-front {
   position: absolute;
   z-index: 2;
@@ -535,7 +660,8 @@ h1, h2 {
   filter: blur(4.6cqw) saturate(.68);
   transition: transform .68s var(--ease);
 }
-.reflection .preview { flex: 1 }
+.reflection .preview { flex: 1; opacity: .66 }
+.reflection { background: linear-gradient(105deg, var(--accent), #2c313d, var(--accent)) }
 .glass::before {
   content: '';
   position: absolute;
@@ -545,7 +671,22 @@ h1, h2 {
   box-shadow: inset 0 1px 0 #ffffff9c;
 }
 .glass strong { font-size: 3.45cqw; line-height: 1.15; font-weight: 600; letter-spacing: -.04em }
-.glass > span:not(.round-arrow) { font-size: 2.52cqw; letter-spacing: -.02em; margin-top: .45cqw; color: #383a37 }
+.glass strong + span { font-size: 2.52cqw; letter-spacing: -.02em; margin-top: .45cqw; color: #383a37 }
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 99px;
+  padding: .55em .9em;
+  font-size: clamp(14px, 1.45vw, 19px);
+  font-weight: 560;
+  line-height: 1.2;
+}
+.project-badge svg { width: 1.2em; height: 1.2em; color: #8de2db }
+.project-award svg { color: #ffda8d }
+.glass .project-badge { margin-top: auto; font-size: clamp(11px, 2.2cqw, 15px) }
 .glass time { margin-top: auto; font: 430 2.1cqw var(--mono); color: #444642 }
 .round-arrow {
   position: absolute;
@@ -561,14 +702,16 @@ h1, h2 {
   transition: transform .55s var(--ease);
 }
 .round-arrow svg { width: 39%; height: 39%; stroke-width: 1.7 }
-.project-card:is(:hover, :focus-visible) .print-0 { transform: translate(-72%, 2%) rotate(-18deg) }
-.project-card:is(:hover, :focus-visible) .print-2 { transform: translate(72%, 2%) rotate(18deg) }
-.project-card:is(:hover, :focus-visible) .print-1 { transform: translateY(-32%) }
+.project-card:is(:hover, :focus-visible) .print-0 { transform: translate(-72%, -13%) rotate(-18deg) }
+.project-card:is(:hover, :focus-visible) .print-2 { transform: translate(72%, -13%) rotate(18deg) }
+.project-card:is(:hover, :focus-visible) .print-1 { transform: translateY(-40%) }
 .project-card:is(:hover, :focus-visible) .folder-front { transform: translateY(-1.8%) }
 .project-card:is(:hover, :focus-visible) .reflection { transform: translateY(-18%) }
 .project-card:is(:hover, :focus-visible) .round-arrow { transform: rotate(-45deg) }
 
 /* Collection views and resume */
+.case-heading, .case-title { display: flex; align-items: center; flex-wrap: wrap; gap: 18px }
+.case-heading { justify-content: space-between }
 .case h1 { font-size: clamp(50px, 6.6vw, 100px); letter-spacing: -.067em; margin-left: -.04em }
 .case-next {
   display: flex;
@@ -585,11 +728,42 @@ h1, h2 {
 .back-row { margin-bottom: 36px }
 .back-row .text-link:hover svg { transform: translateX(-5px) }
 .case-summary, .resume-title p { color: var(--muted); margin-top: 14px; font-size: 23px; letter-spacing: -.03em }
-.case-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2%; margin-block: clamp(36px, 5vw, 76px) }
+.case-summary { max-width: 36em; line-height: 1.5 }
+.case-visuals { margin: clamp(30px, 4vw, 60px) 0 }
+.case-visuals figcaption { margin-top: 10px; font-size: 14px; color: var(--muted) }
+.case-gallery { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2% }
+.case-gallery button {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.4vw, 22px);
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+  background: white;
+}
+.case-gallery img { width: 100%; aspect-ratio: 1360 / 900; object-fit: contain }
+.case-gallery.mobile-screens { max-width: 940px }
+.mobile-screens img { aspect-ratio: 390 / 844 }
+.case-gallery svg, .case-zoom button {
+  position: absolute;
+  right: 12px;
+  background: var(--navy);
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px #082c3a22;
+}
+.case-gallery svg { bottom: 12px; width: 34px; height: 34px; padding: 9px }
+.case-gallery button:is(:hover, :focus-visible) svg { background: var(--petrol) }
+html:has(.case-zoom[open]) { overflow: hidden }
+.case-zoom { padding: 0; border: 0; border-radius: 14px; max-width: 96vw; max-height: 94dvh }
+.case-zoom::backdrop { background: #04171fd9 }
+.case-zoom button { display: grid; place-items: center; top: 12px; width: 40px; height: 40px }
+.case-zoom img { max-width: 96vw; max-height: 94dvh; object-fit: contain }
 .case-body { display: grid; grid-template-columns: 1fr 2fr; gap: 8%; margin-bottom: 58px }
 .case-body h2, .resume h2 { font-size: 28px; letter-spacing: -.04em; margin-bottom: 14px }
 .case-body p { font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 35em }
-.case-body p + h2 { margin-top: 32px }
+.case-meta ul { display: flex; flex-wrap: wrap; list-style: none; gap: 8px; padding: 0; margin: 20px 0 0 }
+.case-meta li { background: var(--mist); color: var(--navy); padding: 7px 13px; border-radius: 24px; font-size: 14px }
+.case-details section + section { margin-top: 32px }
 .resume { padding-bottom: 80px }
 .resume-title { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px }
 .resume h2 { margin-block: 42px 20px; padding-top: 28px; border-top: 1px solid var(--line) }
@@ -625,7 +799,7 @@ h1, h2 {
   .pill { --size: 53px; font-size: 16px }
   .timeline-row { grid-template-columns: 31% auto }
   .glass strong { font-size: 3.9cqw }
-  .glass > span:not(.round-arrow) { font-size: 3.1cqw }
+  .glass strong + span { font-size: 3.1cqw }
   .glass time { font-size: 2.7cqw }
 }
 @media (max-width: 940px) {
@@ -656,7 +830,7 @@ h1, h2 {
   .project-intro { font-size: 16px }
   .project-intro p + .text-link { margin-top: 6px }
   .glass strong { font-size: 4.55cqw }
-  .glass > span:not(.round-arrow) { font-size: 3.7cqw }
+  .glass strong + span { font-size: 3.7cqw }
   .glass time { font-size: 3.2cqw }
   .round-arrow { width: 11.5cqw; height: 11.5cqw }
 }
@@ -710,7 +884,7 @@ h1, h2 {
   .project-grid { grid-template-columns: minmax(0, 1fr); gap: 23px }
   .project-card { width: 100% }
   .glass strong { font-size: clamp(14px, 4.42cqw, 22px) }
-  .glass > span:not(.round-arrow) { font-size: clamp(12px, 3.9cqw, 17px) }
+  .glass strong + span { font-size: clamp(12px, 3.9cqw, 17px) }
   .glass time { font-size: clamp(10px, 3.3cqw, 14px) }
   .round-arrow { width: max(36px, 9.45cqw); height: max(36px, 9.45cqw) }
   .project-showcase { padding-block: 36px; scroll-margin-top: -30px }
@@ -724,7 +898,8 @@ h1, h2 {
   .case-body p, .resume > p { font-size: 16px }
   .case-summary, .resume-title p { font-size: 20px }
   .case-gallery { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; padding-bottom: 14px }
-  .case-gallery .preview { width: 82%; flex-shrink: 0; scroll-snap-align: start; border-radius: 18px }
+  .case-gallery button { width: 89%; flex-shrink: 0; scroll-snap-align: start }
+  .case-gallery.mobile-screens button { width: min(75%, 310px) }
   .resume-title { flex-direction: column; align-items: start }
   .subpage { padding-top: 105px }
   .back-row { margin-bottom: 24px }

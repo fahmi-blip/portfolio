@@ -1,0 +1,120 @@
+main > #experience { padding-bottom: max(90px, 6vw) }
+.process {
+  color: var(--cream);
+  scroll-margin-top: -9px;
+  overflow: clip;
+  background:
+    var(--grid-pattern),
+    radial-gradient(ellipse at 0% 12%, #5995ac66, transparent 54%),
+    radial-gradient(ellipse at 52% 65%, #23617855, transparent 48%),
+    linear-gradient(123deg, #22596b, var(--petrol) 38%, #103e4e 64%, #031924);
+}
+.process + .section { border-top: none }
+.process-layout { position: relative }
+.process-lead {
+  position: absolute;
+  z-index: 1;
+  top: clamp(74px, 7vw, 108px);
+  width: 46%;
+}
+.process .eyebrow, .process .eyebrow .mark, .process .text-link, .process-caption .mono { color: var(--cream) }
+.process-lead h2 { margin-left: -.04em }
+.process-summary {
+  margin: 24px 0 19px;
+  max-width: 23em;
+  color: var(--mist);
+  font-size: clamp(17px, 1.45vw, 22px);
+  letter-spacing: -.02em;
+  line-height: 1.5;
+}
+.process-track { position: relative; pointer-events: none }
+.process-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.process-route path {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 8px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+.process-route circle { fill: var(--cream); filter: drop-shadow(0 0 7px var(--cream)) }
+.process-steps {
+  margin: 0;
+  padding: clamp(108px, 9vw, 140px) 0 0;
+  list-style: none;
+  display: grid;
+  grid-auto-rows: 1fr;
+  position: relative;
+}
+.process-steps li {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: clamp(14px, 1.7vw, 28px);
+  width: 32%;
+  min-height: clamp(230px, 17.7vw, 282px);
+  pointer-events: auto;
+}
+.process-steps li:nth-child(even) {
+  justify-self: start;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.process-steps li:last-child { width: 39% }
+.process-icon { flex: none; width: clamp(66px, 6.4vw, 90px) }
+.process-icon svg {
+  width: 100%;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .6s var(--ease), opacity .28s;
+}
+.process-icon .accent { transform-origin: center; transform-box: fill-box; animation: bob 2.3s ease-in-out infinite alternate }
+@keyframes bob { to { transform: translateY(-3px) rotate(4deg) } }
+.process-caption { max-width: 17em; transition: transform .55s var(--ease), opacity .38s }
+.process-caption h3 { font-size: clamp(22px, 1.95vw, 31px); line-height: 1.15; letter-spacing: -.038em; font-weight: 530; margin: 5px 0 8px }
+.process-caption p { font-size: clamp(16px, 1.27vw, 20px); letter-spacing: -.015em; line-height: 1.46; color: var(--mist) }
+@media (prefers-reduced-motion: no-preference) {
+  .process-steps [data-upcoming] .process-icon svg { opacity: 0; transform: scale(.55) rotate(-15deg) }
+  .process-steps [data-upcoming] .process-caption { opacity: 0; transform: translateY(16px) }
+}
+@media (min-width: 801px) and (max-width: 1060px) {
+  .process-steps li { width: 36% }
+  .process-lead { top: 62px }
+  .process-lead h2 { font-size: 41px }
+}
+@media (max-width: 800px) {
+  .process-lead { position: relative; top: auto; width: 100%; padding: 64px 0 32px }
+  .process-lead h2 { font-size: clamp(36px, 9.5vw, 50px) }
+  .process-summary { font-size: 16px; margin-block: 18px 13px }
+  .process-steps { padding-top: 0 }
+  .process-steps li, .process-steps li:nth-child(even) {
+    justify-self: start;
+    width: 100%;
+    flex-direction: row;
+    text-align: left;
+    gap: clamp(18px, 6vw, 36px);
+    min-height: 166px;
+    padding-block: 16px;
+  }
+  .process-icon { width: clamp(57px, 18vw, 82px) }
+  .process-caption { max-width: 23em }
+  .process-caption p { font-size: 15px }
+  .process-caption h3 { font-size: 23px }
+  .process-route path { stroke-width: 7px }
+}
+@media (max-width: 740px) {
+  main > #experience { padding-bottom: 75px }
+}
+@media print {
+  .process { background: white; color: var(--ink) }
+  .process :is(.eyebrow, .mark, .process-summary, .process-caption p, .process-caption .mono) { color: inherit }
+  .process .text-link, .process-route { display: none }
+  .process-steps [data-upcoming] :is(.process-icon svg, .process-caption) { opacity: 1; transform: none }
+}

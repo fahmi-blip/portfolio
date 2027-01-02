@@ -34,7 +34,7 @@ export default function App() {
   const route = page ? hash : ''
 
   useLayoutEffect(() => {
-    const label = project?.title || (page ? t(page[0].toUpperCase() + page.slice(1)) : t(profile.role))
+    const label = project?.title || (page ? t(page[0].toUpperCase() + page.slice(1)) : 'Software Engineer')
     document.title = `${profile.name} — ${label}`
   }, [page, project, t])
 

@@ -1,15 +1,18 @@
+import { usePreferences } from './Preferences'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, AudioLines, Maximize2, Trophy, X } from 'lucide-react'
 import { profile, projects } from './content'
 import { Mark } from './About'
 
 function ProjectBadge({ project }) {
-  if (project.award) return <span className="project-badge project-award"><Trophy aria-hidden="true" />{project.award}</span>
-  if (project.feature) return <span className="project-badge"><AudioLines aria-hidden="true" />{project.feature}</span>
+  const { t } = usePreferences()
+  if (project.award) return <span className="project-badge project-award"><Trophy aria-hidden="true" />{t(project.award)}</span>
+  if (project.feature) return <span className="project-badge"><AudioLines aria-hidden="true" />{t(project.feature)}</span>
   return null
 }
 
 function Folder({ project, reveal }) {
+  const { t } = usePreferences()
   const devices = project.mobile ? ['phone', 'phone', 'phone'] : ['tablet', 'laptop', 'phone']
   const images = (project.folderOrder ?? [0, 1, 2]).map(index => project.screens[index].src)
   if (project.phone) images[2] = project.phone
@@ -17,7 +20,7 @@ function Folder({ project, reveal }) {
 
   return (
     <a className={reveal ? 'project-card reveal' : 'project-card'} href={`#/projects/${project.id}`}
-      aria-label={`View ${project.title} case study${badge ? ', ' + badge : ''}`}>
+      aria-label={`${t('Case study')} · ${project.title}${badge ? ', ' + t(badge) : ''}`}>
       <div className="folder" data-project={project.id} style={{ '--accent': project.accent }} aria-hidden="true">
         <div className="folder-back" />
         {images.map((src, i) => (
@@ -35,9 +38,11 @@ function Folder({ project, reveal }) {
               {images.map((src, i) => <img className="preview" key={i} src={src} alt="" loading="lazy" />)}
             </div>
             <strong>{project.title}</strong>
-            <span>{project.subtitle}</span>
-            <ProjectBadge project={project} />
-            {project.year && <time>{project.year}</time>}
+            <span>{t(project.subtitle)}</span>
+            <div className="folder-meta">
+              {project.year && <time>{project.year}</time>}
+              <ProjectBadge project={project} />
+            </div>
             <span className="round-arrow"><ArrowRight /></span>
           </div>
         </div>
@@ -181,6 +186,7 @@ function useProjectScroll(sectionRef, enabled) {
 const filters = ['All', 'Web Development', 'UI/UX', 'Mobile App']
 
 export function Projects({ full }) {
+  const { t } = usePreferences()
   const section = useRef(null)
   const [category, setCategory] = useState('All')
   const items = full
@@ -193,23 +199,23 @@ export function Projects({ full }) {
     <section id="projects" ref={section} className={showcase ? 'section wrap project-showcase' : 'section wrap'} aria-labelledby="projects-title">
       <div className="project-stage">
         <div className="project-heading reveal">
-          {full ? <h1 id="projects-title">All projects</h1> : <h2 id="projects-title">Selected projects</h2>}
+          {full ? <h1 id="projects-title">{t('All projects')}</h1> : <h2 id="projects-title">{t('Selected projects')}</h2>}
           {full ? (
-            <div className="project-filters" role="group" aria-label="Filter projects by category">
+            <div className="project-filters" role="group" aria-label={t('Filter projects by category')}>
               {filters.map(filter => (
                 <button type="button" key={filter} aria-pressed={category === filter}
                   onClick={() => setCategory(filter)}>
-                  {filter}
+                  {t(filter)}
                 </button>
               ))}
               <span className="sr-only" role="status">
-                {items.length} {items.length === 1 ? 'project' : 'projects'} shown
+                {items.length} {t(items.length === 1 ? 'project shown' : 'projects shown')}
               </span>
             </div>
           ) : (
             <div className="project-intro">
               {profile.projectsIntro && <p>{profile.projectsIntro}</p>}
-              <a className="text-link" href="#/projects">View all projects <ArrowRight size={18} /></a>
+              <a className="text-link" href="#/projects">{t('View all projects')} <ArrowRight size={18} /></a>
             </div>
           )}
         </div>
@@ -224,55 +230,60 @@ export function Projects({ full }) {
 }
 
 function ScreenshotGallery({ project }) {
+  const { t } = usePreferences()
   const dialog = useRef(null)
   const [selected, setSelected] = useState(null)
   return (
     <figure className="case-visuals">
       <div className={project.portrait ? 'case-gallery mobile-screens' : 'case-gallery'}>
         {project.screens.map(screen => (
-          <button type="button" key={screen.src} aria-label={`Enlarge ${screen.alt}`}
+          <button type="button" key={screen.src} aria-label={`${t('Enlarge')} ${t(screen.alt)}`}
             onClick={() => {
               setSelected(screen)
               dialog.current.showModal()
             }}>
-            <img src={screen.src} alt={screen.alt} />
+            <img src={screen.src} alt={t(screen.alt)} />
             <Maximize2 aria-hidden="true" />
           </button>
         ))}
       </div>
-      <figcaption>{project.caption ?? 'Application screenshots with sample data'}</figcaption>
-      <dialog ref={dialog} className="case-zoom" aria-label={selected?.alt}
+      <figcaption>{t(project.caption ?? 'Application screenshots with sample data')}</figcaption>
+      <dialog ref={dialog} className="case-zoom" aria-label={t(selected?.alt)}
         onClick={event => {
           if (event.target === event.currentTarget) dialog.current.close()
         }}>
-        <button type="button" aria-label="Close screenshot" onClick={() => dialog.current.close()}><X /></button>
-        {selected && <img src={selected.src} alt={selected.alt} />}
+        <button type="button" aria-label={t('Close screenshot')} onClick={() => dialog.current.close()}><X /></button>
+        {selected && <img src={selected.src} alt={t(selected.alt)} />}
       </dialog>
     </figure>
   )
 }
 
 function ProjectLink({ project }) {
+  const { t } = usePreferences()
   const website = project.websiteUrl?.trim()
   const href = website || (project.repo ? `${profile.github}/${project.repo}` : project.designUrl?.trim())
   const label = website ? 'View website' : project.repo ? 'View on GitHub' : 'View design'
   const content = (
     <>
-      <span>{label}</span>
+      <span>{t(label)}</span>
       <span><ArrowUpRight aria-hidden="true" /></span>
     </>
   )
   if (!href) {
-    return <button type="button" className="pill" disabled title="Design link coming soon">{content}</button>
+    return <button type="button" className="pill" disabled title={t('Design link coming soon')}>{content}</button>
   }
   return <a className="pill" href={href} target="_blank" rel="noreferrer">{content}</a>
 }
 
 export function CaseStudy({ project }) {
+  const { lang, t } = usePreferences()
+  const story = project.story[lang]
+  const sections = [['The problem', story.problem], ['My solution', story.solution], ['Why it helps', story.benefit]]
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   return (
     <article className="case wrap">
-      <p className="eyebrow mono"><Mark />Case study · {project.year ?? project.type}</p>
+      <p className="eyebrow mono"> {project.year ?? t(project.type)}</p>
       <div className="case-heading">
         <div className="case-title">
           <h1>{project.title}</h1>
@@ -280,28 +291,36 @@ export function CaseStudy({ project }) {
         </div>
         <ProjectLink project={project} />
       </div>
-      <p className="case-summary">{project.summary}</p>
+      <p className="case-summary">{story.summary}</p>
       <ScreenshotGallery project={project} />
       <div className="case-body">
         <div className="case-meta">
-          <h2>{project.subtitle}</h2>
-          <p>{project.type}</p>
-          <ul aria-label={project.repo ? 'Technologies' : 'Design disciplines'}>
-            {project.stack.map(tool => <li key={tool}>{tool}</li>)}
+          <h2>{t(project.subtitle)}</h2>
+          <p>{t(project.type)}</p>
+          <ul className="stack-logos" aria-label={t('Tools & technologies')}>
+            {project.stack.map(tool => {
+              const icon = tool.toLowerCase().replace(/[. ]/g, '')
+              return (
+                <li key={tool} data-icon={icon} tabIndex={0}>
+                  <img src={`/stack/${icon}.svg`} alt={tool} />
+                  <span aria-hidden="true">{tool}</span>
+                </li>
+              )
+            })}
           </ul>
         </div>
         <div className="case-details">
-          {project.sections.map(([heading, text]) => (
+          {sections.map(([heading, text]) => (
             <section key={heading}>
-              <h2>{heading}</h2>
+              <h2>{t(heading)}</h2>
               <p>{text}</p>
             </section>
           ))}
         </div>
       </div>
       <div className="case-next">
-        <a href="#/projects" className="text-link">All projects</a>
-        <a href={`#/projects/${next.id}`} className="text-link">Next project <ArrowRight size={18} /></a>
+        <a href="#/projects" className="text-link">{t('All projects')}</a>
+        <a href={`#/projects/${next.id}`} className="text-link">{t('Next project')} <ArrowRight size={18} /></a>
       </div>
     </article>
   )

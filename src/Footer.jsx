@@ -1,3 +1,4 @@
+import { usePreferences } from './Preferences'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react'
 import { profile } from './content'
@@ -109,6 +110,7 @@ function useStickerTrail(panel, signature) {
 }
 
 function EmailContact() {
+  const { t } = usePreferences()
   const [copyStatus, setCopyStatus] = useState('')
   useEffect(() => {
     if (!copyStatus) return
@@ -127,22 +129,23 @@ function EmailContact() {
 
   return (
     <div className="footer-contact">
-      <h2>Let’s work together.</h2>
+      <h2>{t('Let’s work together.')}</h2>
       <div className="footer-email">
         <span>{profile.email}</span>
-        <button onClick={copyEmail} aria-label="Copy email address" title="Copy email address">
+        <button onClick={copyEmail} aria-label={t('Copy email address')} title={t('Copy email address')}>
           {copyStatus === 'Copied!' ? <Check size={18} /> : <Copy size={18} />}
         </button>
         <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.name}`}>
-          <span>Say hello</span><ArrowUpRight size={19} />
+          <span>{t('Say hello')}</span><ArrowUpRight size={19} />
         </a>
-        <span role="status">{copyStatus}</span>
+        <span role="status">{t(copyStatus)}</span>
       </div>
     </div>
   )
 }
 
 export function Footer({ onBackToTop }) {
+  const { t } = usePreferences()
   const panel = useRef(null)
   const signature = useRef(null)
   useStickerTrail(panel, signature)
@@ -166,7 +169,7 @@ export function Footer({ onBackToTop }) {
             <a href={`mailto:${profile.email}`} aria-label="Email"><Mail /></a>
           </div>
           <small>© 2026 {profile.name}</small>
-          <a className="footer-top" href="#top" onClick={onBackToTop} aria-label="Back to top" title="Back to top">
+          <a className="footer-top" href="#top" onClick={onBackToTop} aria-label={t('Back to top')} title={t('Back to top')}>
             <ArrowUp size={21} aria-hidden="true" />
           </a>
         </div>

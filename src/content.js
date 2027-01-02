@@ -2,7 +2,7 @@
 export const profile = {
   firstName: 'Fahmi',
   name: 'Fahmi Syihaab',
-  role: 'Software Engineer',
+  role: 'Junior Software Engineer',
   location: 'Surabaya, Indonesia',
   intro: 'I design websites and applications that simplify daily tasks, crafted for a digital experience that is beautiful, functional, and user-centered.',
   // projectsIntro: 'From finding care to getting paid, here’s how I approached two everyday problems.',

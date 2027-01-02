@@ -1,3 +1,4 @@
+import { usePreferences } from './Preferences'
 import { useLayoutEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Mark } from './About'
@@ -145,6 +146,7 @@ function useProcessPath(track) {
 }
 
 export function Process() {
+  const { t } = usePreferences()
   const track = useRef(null)
   useProcessPath(track)
   return (
@@ -152,9 +154,9 @@ export function Process() {
       <div className="wrap process-layout">
         <div className="process-lead reveal">
           {/* <p className="eyebrow mono"><Mark />Process</p> */}
-          <h2 id="process-title">From user needs<br />to a live app.</h2>
-          <p className="process-summary">I start with a task people find difficult and build a simpler way to get it done.</p>
-          <a className="text-link" href="#projects">See my projects <ArrowRight size={18} aria-hidden="true" /></a>
+          <h2 id="process-title">{t('From user needs')}<br />{t('to a live app.')}</h2>
+          <p className="process-summary">{t('I start with a task people find difficult and build a simpler way to get it done.')}</p>
+          <a className="text-link" href="#projects">{t('See my projects')} <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
         <div className="process-track" ref={track}>
           <svg className="process-route" aria-hidden="true">
@@ -170,8 +172,8 @@ export function Process() {
                 </div>
                 <div className="process-caption">
                   <span className="mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+                  <h3>{t(title)}</h3>
+                  <p>{t(description)}</p>
                 </div>
               </li>
             ))}

@@ -1,3 +1,4 @@
+import { usePreferences } from './Preferences'
 import { useEffect, useState } from 'react'
 import './opening.css'
 
@@ -9,7 +10,8 @@ const wibHour = new Intl.DateTimeFormat('en-GB', {
   hourCycle: 'h23',
 })
 
-function greetingAt(hour) {
+function greetingAt(hour, lang) {
+  if (lang === 'id' && hour >= 15) return hour < 18 ? 'Good evening' : 'Good night'
   if (hour < 5 || hour >= 22) return 'Good night'
   if (hour < 12) return 'Good morning'
   if (hour < 17) return 'Good afternoon'
@@ -17,10 +19,11 @@ function greetingAt(hour) {
 }
 
 export function Opening() {
+  const { t, lang } = usePreferences()
   const [progress, setProgress] = useState(() =>
     window.location.hash || window.matchMedia(reducedMotion).matches ? null : 0
   )
-  const [greeting] = useState(() => greetingAt(Number(wibHour.format(new Date()))))
+  const [hour] = useState(() => Number(wibHour.format(new Date())))
   const active = progress !== null
 
   useEffect(() => {
@@ -62,7 +65,7 @@ export function Opening() {
       type="button"
       className="opening"
       data-phase={progress === 100 ? 'revealing' : 'loading'}
-      aria-label="Skip intro"
+      aria-label={t('Skip intro')}
       onClick={() => setProgress(null)}
       onAnimationEnd={event => {
         if (event.animationName === 'opening-rise') setProgress(null)
@@ -70,10 +73,10 @@ export function Opening() {
     >
       <span className="opening-status" aria-hidden="true">
         <span className="opening-greeting" data-local={progress >= 36}>
-          <span>Hello</span>
-          <span>{greeting}</span>
+          <span>{t('Hello')}</span>
+          <span>{t(greetingAt(hour, lang))}</span>
         </span>
-        <span>Loading</span>
+        <span>{t('Loading')}</span>
         <span className="opening-percent">{progress}%</span>
         <span className="opening-track">
           <span style={{ transform: `scaleX(${progress / 100})` }} />

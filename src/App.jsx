@@ -1,3 +1,4 @@
+import { usePreferences } from './Preferences'
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { About, Header } from './About'
@@ -25,11 +26,17 @@ const pages = {
 }
 
 export default function App() {
+  const { t } = usePreferences()
   const [hash, setHash] = useState(window.location.hash)
   const [slug, id] = hash.startsWith('#/') ? hash.slice(2).split('/') : []
   const page = Object.hasOwn(pages, slug) ? slug : null
   const project = page === 'projects' && projects.find(item => item.id === id)
   const route = page ? hash : ''
+
+  useLayoutEffect(() => {
+    const label = project?.title || (page ? t(page[0].toUpperCase() + page.slice(1)) : t(profile.role))
+    document.title = `${profile.name} — ${label}`
+  }, [page, project, t])
 
   useEffect(() => {
     const update = () => setHash(window.location.hash)
@@ -38,8 +45,6 @@ export default function App() {
   }, [])
 
   useLayoutEffect(() => {
-    const label = project?.title || (page ? page[0].toUpperCase() + page.slice(1) : profile.role)
-    document.title = `${profile.name} — ${label}`
     const target = document.getElementById(location.hash.slice(1))
     if (target) target.scrollIntoView({ behavior: 'instant' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
@@ -66,14 +71,14 @@ export default function App() {
   return (
     <>
       <Opening />
-      <a className="skip" href="#top" onClick={goToTop}>Skip to content</a>
+      <a className="skip" href="#top" onClick={goToTop}>{t('Skip to content')}</a>
       <Header page={page === 'resume' ? 'about' : page} />
       <main id="top" tabIndex={-1} key={route}>
         {page ? (
           <div className="subpage">
             <div className="wrap back-row">
               <a className="text-link" href={project ? '#/projects' : page === 'resume' ? '#about' : '#' + page}>
-                <ArrowLeft size={18} />{project ? 'All projects' : 'Back to portfolio'}
+                <ArrowLeft size={18} />{t(project ? 'All projects' : 'Back to portfolio')}
               </a>
             </div>
             {project ? <CaseStudy project={project} /> : pages[page]}

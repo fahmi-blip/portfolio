@@ -2,12 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+        if (localStorage.getItem('portfolio-language') === 'id') document.documentElement.lang = 'id'
+      } catch {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fafaf9" />
     <meta name="description" content="A product design portfolio with selected web and mobile projects, work experience, and education." />
     <meta name="google-site-verification" content="Wx9WPcMe5lItdrXMldA6NOsd6DKEkxKzq12BnhzpDxY" />
     <link rel="icon" href="/mark.svg?v=fs" type="image/svg+xml" sizes="any" />
-    <title>Fahmi Syihaab  Portfolio</title>
+    <title>Fahmi Syihaab · Portfolio</title>
   </head>
   <body>
     <div id="root"></div>

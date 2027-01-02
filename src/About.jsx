@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUpRight, CodeXml, Globe, Menu, X } from 'lucide-react'
+import { usePreferences, PreferenceControls } from './Preferences'
+import { ArrowDown, ArrowUpRight, CodeXml, Globe } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { profile } from './content'
 import { useLanyard } from './useLanyard'
@@ -14,17 +15,19 @@ export function Mark() {
 }
 
 function Links({ current, onNavigate }) {
-  return navigation.map(item => {
+  const { t } = usePreferences()
+  return navigation.map((item, index) => {
     const id = item.toLowerCase()
     return (
-      <a key={id} href={`#${id}`} aria-current={current === id ? 'location' : undefined} onClick={onNavigate}>
-        {item}
+      <a key={id} href={`#${id}`} style={{ '--link-index': index }} aria-current={current === id ? 'location' : undefined} onClick={onNavigate}>
+        {t(item)}
       </a>
     )
   })
 }
 
 export function Header({ page }) {
+  const { t } = usePreferences()
   const [active, setActive] = useState('about')
   const [open, setOpen] = useState(false)
   const header = useRef(null)
@@ -78,19 +81,24 @@ export function Header({ page }) {
   return (
     <header ref={header} className="header">
       <div className="dock">
-        <nav className="desktop-links" aria-label="Main">
+        <nav className="desktop-links" aria-label={t('Main')}>
           <Links current={page || active} onNavigate={close} />
         </nav>
-        <button className="menu-toggle" ref={menuButton} aria-expanded={open} aria-controls="mobile-links" onClick={() => setOpen(!open)}>
-          {open ? <X size={18} /> : <Menu size={18} />} Menu
+        <button className="menu-toggle" ref={menuButton} aria-label="Menu" aria-expanded={open} aria-controls="mobile-links" onClick={() => setOpen(!open)}>
+          <svg className="menu-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18" />
+            <path d="M3 12h18" />
+            <path d="M3 18h18" />
+          </svg>
         </button>
         <div className="dock-cta">
           <a href="#contact" className="pill" onClick={showContact}>
-            <span>Let’s talk</span><span><ArrowUpRight aria-hidden="true" /></span>
+            <span>{t('Let’s talk')}</span><span><ArrowUpRight aria-hidden="true" /></span>
           </a>
         </div>
+        <PreferenceControls />
       </div>
-      <nav className="mobile-links" id="mobile-links" aria-label="Mobile" hidden={!open}>
+      <nav className="mobile-links" id="mobile-links" aria-label={t('Mobile')} aria-hidden={!open} inert={!open}>
         <Links current={page || active} onNavigate={close} />
       </nav>
     </header>
@@ -98,6 +106,7 @@ export function Header({ page }) {
 }
 
 function Portrait() {
+  const { t } = usePreferences()
   const { card, strap } = useLanyard()
   return (
     <div className="portrait">
@@ -125,7 +134,7 @@ function Portrait() {
           <rect x="-6.8" y="-13" width="13.6" height="6" rx="1.4" fill="url(#clasp)" />
         </g>
       </svg>
-      <button type="button" ref={card} className="id-card" title="Drag and release to swing">
+      <button type="button" ref={card} className="id-card" title={t('Drag and release to swing')}>
         <span className="id-band" aria-hidden="true">
           <Mark />
           <span className="id-clip" />
@@ -134,18 +143,19 @@ function Portrait() {
         <img className="id-photo" src={profile.photo} alt="" draggable={false} fetchPriority="high" />
         <span className="id-details">
           <strong>{profile.name}</strong>
-          <span className="id-role">{profile.role}</span>
+          <span className="id-role" lang="en">{profile.role}</span>
           <span className="id-location">
             <Globe aria-hidden="true" /> {profile.location}
           </span>
         </span>
-        <span className="sr-only">Swing ID card</span>
+        <span className="sr-only">{t('Swing ID card')}</span>
       </button>
     </div>
   )
 }
 
 export function About() {
+  const { t } = usePreferences()
   const words = profile.role.split(' ')
   const accent = words.pop()
   return (
@@ -153,19 +163,19 @@ export function About() {
       <div className="intro">
         {/* {profile.availability && <p className="availability mono"><span />{profile.availability}</p>} */}
         <h1 id="hero-title">
-          <span className="greeting">Hi, I’m {profile.firstName}.</span>{' '}
-          <span className="role">{words.join(' ')} <span className="highlight">{accent}
+          <span className="greeting">{t('Hi, I’m')} {profile.firstName}.</span>{' '}
+          <span className="role" lang="en">{words.join(' ')} <span className="highlight">{accent}
             <svg viewBox="0 0 360 34" preserveAspectRatio="none" aria-hidden="true">
               <path fill="currentColor" d="M1 21C73 7 231 -5 326 5L352 10L344 14L359 20L320 18Q117 14 6 33L10 28L0 28Z" />
             </svg>
           </span></span>
         </h1>
-        <p className="intro-text">{profile.intro}</p>
+        <p className="intro-text">{t(profile.intro)}</p>
         <div className="actions">
           <a className="pill resume-link" href={profile.resumeUrl || '#/resume'} {...(profile.resumeUrl && { target: '_blank', rel: 'noopener' })}>
-            <span>View resume</span><span><ArrowUpRight aria-hidden="true" /></span>
+            <span>{t('View resume')}</span><span><ArrowUpRight aria-hidden="true" /></span>
           </a>
-          <a className="text-link" href="#projects">View projects <ArrowDown size={19} aria-hidden="true" /></a>
+          <a className="text-link" href="#projects">{t('View projects')} <ArrowDown size={19} aria-hidden="true" /></a>
         </div>
       </div>
       <Portrait />

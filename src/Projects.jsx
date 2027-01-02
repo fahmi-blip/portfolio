@@ -279,7 +279,13 @@ function ProjectLink({ project }) {
 export function CaseStudy({ project }) {
   const { lang, t } = usePreferences()
   const story = project.story[lang]
-  const sections = [['The problem', story.problem], ['My solution', story.solution], ['Why it helps', story.benefit]]
+  const sections = [
+    ['The problem', story.problem],
+    [project.teamProject ? 'Our solution' : 'My solution', story.solution],
+    ['Why it helps', story.benefit],
+    ['My contribution', story.contribution],
+    ['Usability testing', story.testing],
+  ].filter(([, text]) => text)
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   return (
     <article className="case wrap">
